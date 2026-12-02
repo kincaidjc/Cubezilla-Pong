@@ -1,4 +1,3 @@
-using NUnit.Framework.Constraints;
 using UnityEngine;
 
 public class Cubezilla : MonoBehaviour
@@ -7,7 +6,18 @@ public class Cubezilla : MonoBehaviour
     [SerializeField] private float rotationSpeed = 90.0f;
 
     private Rigidbody cubezillaRb;
-
+    private Renderer cubeRenderer;
+    private TrailRenderer cubeTrail;
+    private Color originalColor;
+    private int colorIndex = -1;
+    private Color[] colors =
+    {
+        Color.green, Color.yellow, Color.blue, Color.purple
+    };
+    private float[] stateSpeeds =
+    {
+        7.0f, 9.5f, 12.0f, 24.0f
+    };
     public float MoveSpeed
     {
         get { return moveSpeed; }
@@ -20,6 +30,10 @@ public class Cubezilla : MonoBehaviour
     void Start()
     {
         cubezillaRb = GetComponent<Rigidbody>();
+        cubeRenderer = GetComponent<Renderer>();
+        cubeTrail = GetComponent<TrailRenderer>();
+        cubeTrail.emitting = false;
+        originalColor = cubeRenderer.material.color;
         Launch();
     }
 
@@ -39,5 +53,48 @@ public class Cubezilla : MonoBehaviour
     private void Rotate()
     {
         transform.Rotate(Vector3.one * rotationSpeed * Time.deltaTime);
+    }
+
+    private void AdvanceCubeState()
+    {
+
+        colorIndex++;
+        if (colorIndex >= colors.Length)
+        {
+            ResetState();
+            return;
+        }
+
+        cubeRenderer.material.color = colors[colorIndex];
+        SetSpeed(stateSpeeds[colorIndex]);
+
+        if (colorIndex == colors.Length - 1)
+        {
+            cubeTrail.emitting = true;
+        }
+        else
+        {
+            cubeTrail.emitting = false;
+        }
+    }
+    private void OnCollisionEnter(Collision collision)
+    {
+        AdvanceCubeState();
+    }
+
+    private void ResetState()
+    {
+        colorIndex = -1;
+        cubeRenderer.material.color = originalColor;
+        SetSpeed(MoveSpeed);
+        cubeTrail.emitting = false;
+        cubeTrail.Clear();
+    }
+
+    private void SetSpeed(float targetSpeed)
+    {
+        Vector3 direction = cubezillaRb.linearVelocity.normalized;
+
+        cubezillaRb.linearVelocity = direction * targetSpeed;
     }
 }
