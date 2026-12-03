@@ -5,7 +5,7 @@ public class Cubezilla : MonoBehaviour
     [SerializeField] private float moveSpeed = 5.0f;
     [SerializeField] private float rotationSpeed = 90.0f;
 
-    private Rigidbody cubezillaRb;
+    protected Rigidbody cubezillaRb;
     private Renderer cubeRenderer;
     private TrailRenderer cubeTrail;
     private Color originalColor;
@@ -43,7 +43,7 @@ public class Cubezilla : MonoBehaviour
         Rotate();
     }
 
-    private void Launch()
+    protected virtual void Launch()
     {
         Vector3 direction = new Vector3(Random.Range(-1.0f, 1.0f), Random.Range(-1.0f, 1.0f), 0.0f).normalized;
 
@@ -82,7 +82,7 @@ public class Cubezilla : MonoBehaviour
         AdvanceCubeState();
     }
 
-    private void ResetState()
+    protected void ResetState()
     {
         colorIndex = -1;
         cubeRenderer.material.color = originalColor;
