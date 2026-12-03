@@ -77,7 +77,7 @@ public class Cubezilla : MonoBehaviour
             cubeTrail.emitting = false;
         }
     }
-    private void OnCollisionEnter(Collision collision)
+    protected virtual void OnCollisionEnter(Collision collision)
     {
         AdvanceCubeState();
     }
