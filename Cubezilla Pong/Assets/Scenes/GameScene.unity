@@ -148,8 +148,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c7f15adc76b8c10428eea2d196f583ed, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
-  playerScoreText: {fileID: 0}
-  aiScoreText: {fileID: 0}
+  playerScoreText: {fileID: 1247744739}
+  aiScoreText: {fileID: 1487804763}
+  cubezilla: {fileID: 533338146}
 --- !u!4 &42383741
 Transform:
   m_ObjectHideFlags: 0
@@ -581,7 +582,7 @@ Rigidbody:
   m_IsKinematic: 0
   m_Interpolate: 0
   m_Constraints: 8
-  m_CollisionDetection: 0
+  m_CollisionDetection: 3
 --- !u!65 &533338140
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -887,9 +888,10 @@ GameObject:
   - component: {fileID: 893493953}
   - component: {fileID: 893493952}
   - component: {fileID: 893493951}
+  - component: {fileID: 893493954}
   m_Layer: 0
   m_Name: Bottom Wall
-  m_TagString: Untagged
+  m_TagString: Wall
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -987,6 +989,18 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 893493949}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &893493954
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 893493949}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a91b3aa9559e01e49a67dda500bcf5c9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WallState
 --- !u!1 &987344407
 GameObject:
   m_ObjectHideFlags: 0
@@ -999,9 +1013,10 @@ GameObject:
   - component: {fileID: 987344411}
   - component: {fileID: 987344410}
   - component: {fileID: 987344409}
+  - component: {fileID: 987344412}
   m_Layer: 0
   m_Name: Top Wall
-  m_TagString: Untagged
+  m_TagString: Wall
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -1099,6 +1114,18 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 987344407}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &987344412
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 987344407}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a91b3aa9559e01e49a67dda500bcf5c9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WallState
 --- !u!1 &1103925073
 GameObject:
   m_ObjectHideFlags: 0
@@ -1411,7 +1438,7 @@ GameObject:
   - component: {fileID: 1384609939}
   m_Layer: 0
   m_Name: Player Paddle
-  m_TagString: Untagged
+  m_TagString: Paddle
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -2030,7 +2057,7 @@ GameObject:
   - component: {fileID: 1791910145}
   m_Layer: 0
   m_Name: AI Paddle
-  m_TagString: Untagged
+  m_TagString: Paddle
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0

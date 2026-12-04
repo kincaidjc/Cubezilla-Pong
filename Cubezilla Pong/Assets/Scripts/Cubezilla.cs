@@ -9,7 +9,7 @@ public class Cubezilla : MonoBehaviour
     private Renderer cubeRenderer;
     private TrailRenderer cubeTrail;
     private Color originalColor;
-    private int colorIndex = -1;
+    protected int colorIndex = -1;
     private Color[] colors =
     {
         Color.green, Color.yellow, Color.blue, Color.purple
@@ -55,7 +55,7 @@ public class Cubezilla : MonoBehaviour
         transform.Rotate(Vector3.one * rotationSpeed * Time.deltaTime);
     }
 
-    private void AdvanceCubeState()
+    protected void AdvanceCubeState()
     {
 
         colorIndex++;
@@ -96,5 +96,29 @@ public class Cubezilla : MonoBehaviour
         Vector3 direction = cubezillaRb.linearVelocity.normalized;
 
         cubezillaRb.linearVelocity = direction * targetSpeed;
+    }
+
+    protected void SetState(int newStateIndex)
+    {
+        colorIndex = newStateIndex;
+
+        if (colorIndex == -1)
+        {
+            ResetState();
+            return;
+        }
+
+        cubeRenderer.material.color = colors[colorIndex];
+        SetSpeed(stateSpeeds[colorIndex]);
+
+        if (colorIndex == colors.Length - 1)
+        {
+            cubeTrail.emitting = true;
+        }
+        else
+        {
+            cubeTrail.emitting = false;
+            cubeTrail.Clear();
+        }
     }
 }

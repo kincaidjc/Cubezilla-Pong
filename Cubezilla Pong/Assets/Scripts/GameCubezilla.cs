@@ -4,7 +4,14 @@ public class GameCubezilla : Cubezilla
 {
     protected override void OnCollisionEnter(Collision collision)
     {
-        base.OnCollisionEnter(collision);
+        if (collision.gameObject.CompareTag("Paddle"))
+        {
+            HandlePaddleCollision();
+        }
+        else if (collision.gameObject.CompareTag("Wall"))
+        {
+            HandleWallCollision(collision);
+        }
     }
 
     protected override void Launch()
@@ -22,4 +29,27 @@ public class GameCubezilla : Cubezilla
         ResetState();
         Launch();
     }
+
+    private void HandlePaddleCollision()
+    {
+        AdvanceCubeState();
+    }
+
+    private void HandleWallCollision(Collision collision)
+    {
+        WallState wall = collision.gameObject.GetComponent<WallState>();
+
+        if (wall == null)
+        {
+            return;
+        }
+
+        int cubeState = colorIndex;
+        int wallState = wall.StateIndex;
+
+        SetState(wallState);
+        wall.SetState(cubeState);
+    }
+
+
 }
