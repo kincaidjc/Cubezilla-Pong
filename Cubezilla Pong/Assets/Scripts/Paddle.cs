@@ -1,9 +1,8 @@
 using UnityEngine;
-using UnityEngine.UIElements;
 
 public class Paddle : MonoBehaviour
 {
-    [SerializeField] protected float moveSpeed = 8.0f;
+    [SerializeField] protected float moveSpeed = 10.0f;
     [SerializeField] protected float topLimit = 5.5f;
     [SerializeField] protected float bottomLimit = -3.5f;
 

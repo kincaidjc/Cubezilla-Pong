@@ -16,14 +16,16 @@ public class GameManager : MonoBehaviour
 
     public void AddPlayerScore()
     {
-        playerScore++;
+        playerScore += cubezilla.ScoreValue;
+
        UpdateScoreDisplay();
         cubezilla.ResetRound();
     }
 
     public void AddAiScore()
     {
-        aiScore++;
+        aiScore += cubezilla.ScoreValue;
+
         UpdateScoreDisplay();
         cubezilla.ResetRound();
     }
@@ -32,5 +34,17 @@ public class GameManager : MonoBehaviour
     {
         playerScoreText.text = playerScore.ToString();
         aiScoreText.text = aiScore.ToString();
+    }
+
+    public void AddPlayerBlockPoint()
+    {
+        playerScore++;
+        UpdateScoreDisplay();
+    }
+
+    public void AddAiBlockPoint()
+    {
+        aiScore++;
+        UpdateScoreDisplay();
     }
 }

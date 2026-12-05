@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class Cubezilla : MonoBehaviour
 {
-    [SerializeField] private float moveSpeed = 5.0f;
+    [SerializeField] private float moveSpeed = 7.0f;
     [SerializeField] private float rotationSpeed = 90.0f;
 
     protected Rigidbody cubezillaRb;
@@ -16,7 +16,7 @@ public class Cubezilla : MonoBehaviour
     };
     private float[] stateSpeeds =
     {
-        7.0f, 9.5f, 12.0f, 24.0f
+        9.0f, 12.5f, 16.0f, 25.0f
     };
     public float MoveSpeed
     {
@@ -27,7 +27,7 @@ public class Cubezilla : MonoBehaviour
         }
     }
     // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    protected virtual void Start()
     {
         cubezillaRb = GetComponent<Rigidbody>();
         cubeRenderer = GetComponent<Renderer>();
@@ -91,7 +91,7 @@ public class Cubezilla : MonoBehaviour
         cubeTrail.Clear();
     }
 
-    private void SetSpeed(float targetSpeed)
+    protected void SetSpeed(float targetSpeed)
     {
         Vector3 direction = cubezillaRb.linearVelocity.normalized;
 
@@ -120,5 +120,16 @@ public class Cubezilla : MonoBehaviour
             cubeTrail.emitting = false;
             cubeTrail.Clear();
         }
+    }
+
+    protected void SetCubeColor(Color newColor)
+    {
+        cubeRenderer.material.color = newColor;
+    }
+
+    protected void ClearCubeTrail()
+    {
+        cubeTrail.emitting = false;
+        cubeTrail.Clear();
     }
 }
