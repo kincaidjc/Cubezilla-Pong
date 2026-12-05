@@ -1,4 +1,3 @@
-using System.ComponentModel.Design.Serialization;
 using UnityEngine;
 
 public class GameCubezilla : Cubezilla
@@ -174,5 +173,4 @@ public class GameCubezilla : Cubezilla
             blueTrail.Clear();
         }
     }
-
 }

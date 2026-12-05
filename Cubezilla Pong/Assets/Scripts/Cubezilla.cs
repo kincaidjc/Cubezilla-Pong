@@ -26,7 +26,7 @@ public class Cubezilla : MonoBehaviour
             moveSpeed = Mathf.Clamp(value, 1.0f, 20.0f);
         }
     }
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
+
     protected virtual void Start()
     {
         cubezillaRb = GetComponent<Rigidbody>();
@@ -37,7 +37,6 @@ public class Cubezilla : MonoBehaviour
         Launch();
     }
 
-    // Update is called once per frame
     void Update()
     {
         Rotate();
@@ -132,4 +131,6 @@ public class Cubezilla : MonoBehaviour
         cubeTrail.emitting = false;
         cubeTrail.Clear();
     }
+
+    
 }
