@@ -2,6 +2,10 @@ using UnityEngine;
 
 public class Cubezilla : MonoBehaviour
 {
+    private AudioSource audioSource;
+
+    [SerializeField] private AudioClip stateChangeSound;
+    [SerializeField] private AudioClip purpleShotSound;
     [SerializeField] private float moveSpeed = 7.0f;
     [SerializeField] private float rotationSpeed = 90.0f;
 
@@ -32,6 +36,8 @@ public class Cubezilla : MonoBehaviour
         cubezillaRb = GetComponent<Rigidbody>();
         cubeRenderer = GetComponent<Renderer>();
         cubeTrail = GetComponent<TrailRenderer>();
+        audioSource = GetComponent<AudioSource>();
+
         cubeTrail.emitting = false;
         originalColor = cubeRenderer.material.color;
         Launch();
@@ -75,6 +81,7 @@ public class Cubezilla : MonoBehaviour
         {
             cubeTrail.emitting = false;
         }
+        PlayStateSound();
     }
     protected virtual void OnCollisionEnter(Collision collision)
     {
@@ -88,6 +95,7 @@ public class Cubezilla : MonoBehaviour
         SetSpeed(MoveSpeed);
         cubeTrail.emitting = false;
         cubeTrail.Clear();
+        PlayStateSound();
     }
 
     protected void SetSpeed(float targetSpeed)
@@ -119,6 +127,7 @@ public class Cubezilla : MonoBehaviour
             cubeTrail.emitting = false;
             cubeTrail.Clear();
         }
+        PlayStateSound();
     }
 
     protected void SetCubeColor(Color newColor)
@@ -132,5 +141,23 @@ public class Cubezilla : MonoBehaviour
         cubeTrail.Clear();
     }
 
+    protected void PlayStateSound()
+    {
+        if (colorIndex == -1)
+        {
+            audioSource.pitch = 0.85f;
+            audioSource.PlayOneShot(stateChangeSound);
+        }
+        else if (colorIndex == 3)
+        {
+            audioSource.pitch = 1.0f;
+            audioSource.PlayOneShot(purpleShotSound);
+        }
+        else
+        {
+            audioSource.pitch = 1.0f + (colorIndex * 0.20f);
+            audioSource.PlayOneShot(stateChangeSound);
+        }
+    }
     
 }

@@ -1072,6 +1072,7 @@ GameObject:
   - component: {fileID: 533338139}
   - component: {fileID: 533338145}
   - component: {fileID: 533338146}
+  - component: {fileID: 533338147}
   m_Layer: 0
   m_Name: Cubezilla
   m_TagString: Untagged
@@ -1351,14 +1352,115 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 27a6975bdc391c04f9a3883262c2c7c8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameCubezilla
+  stateChangeSound: {fileID: 8300000, guid: 62ba6ed7e47fc3c4496480b94a1170ee, type: 3}
+  purpleShotSound: {fileID: 8300000, guid: a9f5b40a4a4b14144887027e7b617edf, type: 3}
   moveSpeed: 7
   rotationSpeed: 90
+  powerShotSound: {fileID: 8300000, guid: 0d625f576b9bfa7419583ed9d1b093e5, type: 3}
+  blockedShotSound: {fileID: 8300000, guid: 37e2819d5f135554cb65add321d39046, type: 3}
   powerShotSpeed: 50
   orangeTrail: {fileID: 1711233088}
   redTrail: {fileID: 1143113206}
   blueTrail: {fileID: 377085982}
   gameManager: {fileID: 42383740}
   blockedEffect: {fileID: 678287733}
+--- !u!82 &533338147
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 533338138}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 0}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 0}
+  m_PlayOnAwake: 0
+  m_Volume: 1
+  m_Pitch: 1
+  Loop: 0
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 500
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
 --- !u!198 &678287733 stripped
 ParticleSystem:
   m_CorrespondingSourceObject: {fileID: 2081961560055159625, guid: 8450d1e04a6d59440b9f3a177e9f6e6d, type: 3}
@@ -2424,7 +2526,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4fc9abc4cfe30894daf3c1dc5b708173, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerPaddle
-  moveSpeed: 8
+  moveSpeed: 9
   topLimit: 5.5
   bottomLimit: -3.5
 --- !u!1 &1421567391
@@ -3212,7 +3314,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ddb5bdd6e71997c4ca410cc992c8bac7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AiPaddle
-  moveSpeed: 8
+  moveSpeed: 6.5
   topLimit: 5.5
   bottomLimit: -3.5
   cubezilla: {fileID: 533338143}

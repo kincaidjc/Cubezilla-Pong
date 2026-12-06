@@ -5,6 +5,10 @@ public class GameCubezilla : Cubezilla
     private GameObject currentContact;
     private bool powerShotActive = false;
     private Color powerShotColor = Color.red;
+    private AudioSource audioSource;
+
+    [SerializeField] private AudioClip powerShotSound;
+    [SerializeField] private AudioClip blockedShotSound;
     [SerializeField] private float powerShotSpeed = 50.0f;
     [SerializeField] private TrailRenderer orangeTrail;
     [SerializeField] private TrailRenderer redTrail;
@@ -26,6 +30,8 @@ public class GameCubezilla : Cubezilla
     protected override void Start()
     {
         base.Start();
+
+        audioSource = GetComponent<AudioSource>();
 
         SetPowerShotTrails(false);
     }
@@ -84,6 +90,9 @@ public class GameCubezilla : Cubezilla
                 
             }
 
+            audioSource.pitch = 1.0f;
+            audioSource.PlayOneShot(blockedShotSound);
+
             ContactPoint contact = collision.GetContact(0);
 
             blockedEffect.transform.position = contact.point;
@@ -104,6 +113,7 @@ public class GameCubezilla : Cubezilla
         }
 
         AdvanceCubeState();
+
     }
 
     private void HandleWallCollision(Collision collision)
@@ -146,6 +156,9 @@ public class GameCubezilla : Cubezilla
         powerShotActive = true;
         SetPowerShotAppearance();
 
+        audioSource.pitch = 1.0f;
+        audioSource.PlayOneShot(powerShotSound);
+
         Vector3 direction = cubezillaRb.linearVelocity.normalized;
 
         if (collision.gameObject.GetComponent<PlayerPaddle>() != null)
@@ -173,4 +186,5 @@ public class GameCubezilla : Cubezilla
             blueTrail.Clear();
         }
     }
+
 }
